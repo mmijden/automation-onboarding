@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <title>Onboarding Niet-Managed</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@600&display=swap">
+    <style>
+        body {
+            font-family: 'Open Sans', Arial, sans-serif;
+            font-weight: 600;
+            background: url('Qmonkeys_achtergrond.jpg') center/cover no-repeat fixed;
+            margin: 0;
+            color:#332D78;
+            display: flex;
+             justify-content: center;
+            align-items: center;
+        }
+        * {
+            box-sizing: border-box;
+            
+        }
+
+        .box {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+        .responsive-form {
+            max-width: 600px;
+            width: 100%;
+            border-radius: 4px;
+            border: 2px solid #332D78;
+            background-color: white;
+            padding: 20px;
+            margin: 20px auto;
+           
+           
+        }
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            
+        }
+        .form-row {
+            display: flex;
+            flex-direction: column;
+        }
+        .form-row label {
+            margin-bottom: 6px;
+            font-weight: 600;
+        }
+        .form-row input[type=text],
+        .form-row input[type=email],
+        .form-row select {
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            padding: 10px;
+        }
+        .actions {
+            width: 100%;
+            display: flex;
+            gap: 8px;
+            justify-content: flex-end;
+            flex-wrap: wrap;
+        }
+        .actions a.button-link,
+        .actions input[type=submit],
+        .actions button[type=reset] {
+            display: inline-block;
+            background-color: #e67625;
+            color: white;
+            padding: 14px;
+            margin: 8px 0;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        .actions a.button-link {
+            text-decoration: none;
+            text-align: center;
+        }
+        .actions .back-home {
+            margin-right: auto;
+        }
+        @media screen and (max-width: 600px) {
+            form {
+                gap: 10px;
+            }
+            .actions {
+                flex-direction: column;
+                align-items: stretch;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="box">
+    <div class="responsive-form">
+        <h3>Onboarding Niet-Managed Klant</h3>
+        <form action="/submit_niet_managed" method="post">
+            <div class="form-row">
+                <label>Bedrijfsnaam:</label>
+                <input type="text" name="Bedrijfsnaam" required minlength="3"
+                       pattern="^[a-z0-9]{3}-[A-Z][A-Za-z0-9 -]*$"
+                       title="Gebruik formaat 012-Bedrijfsnaam: drie kleine letters/cijfers, streepje en daarna een hoofdletter."
+                       data-enforce-company-format>
+            </div>
+
+            <div class="form-row">
+                <label>Land:</label>
+                <select name="land" required>
+                    <option value="NL">NL</option>
+                    <option value="EN">ENG</option>
+                    <option value="BE">BE</option>
+                </select>
+            </div>
+
+            <div class="form-row">
+                <label>Straat en huisnummer:</label>
+                <input type="text" name="Straat_huisnummer" required minlength="3">
+            </div>
+
+            <div class="form-row">
+                <label>Plaatsnaam:</label>
+                <input type="text" name="Plaatsnaam" required minlength="3">
+            </div>
+
+            <div class="form-row">
+                <label>Provincie:</label>
+                <input type="text" name="Provincie" required minlength="3">
+            </div>
+
+            <div class="form-row">
+                <label>Postcode:</label>
+                <input type="text" name="Postcode" required minlength="3"
+                       pattern="^[0-9]{4} [A-Z]{2}$"
+                       title="Gebruik formaat 1234 AB."
+                       data-postcode-format>
+            </div>
+
+            <div class="form-row">
+                <label>Licentiecode central:</label>
+                <input type="text" name="licentiecode" required minlength="3">
+            </div>
+
+              <div class="form-row">
+                <label>Licentiecode central 2:</label>
+                <input type="text" name="licentiecode2" required minlength="3">
+            </div>
+
+              <div class="form-row">
+                <label>Licentiecode central 3:</label>
+                <input type="text" name="licentiecode 3" required minlength="3">
+            </div>
+
+              <div class="form-row">
+                <label>Licentiecode central 4:</label>
+                <input type="text" name="licentiecode4" required minlength="3">
+            </div>
+
+              <div class="form-row">
+                <label>Licentiecode central 5:</label>
+                <input type="text" name="licentiecode5" required minlength="3">
+            </div>
+
+              <div class="form-row">
+                <label>Licentiecode central 6:</label>
+                <input type="text" name="licentiecode6" required minlength="3">
+            </div>
+
+            <div class="form-row">
+                <label>E-mail GreenLake gebruiker:</label>
+                <input type="email" name="Greenlake_gebruiker" required minlength="3">
+            </div>
+
+            <div class="actions">
+                <a class="button-link back-home" href="home.html">Terug naar beginscherm</a>
+                <button type="reset">Reset</button>
+                <input type="submit" value="Registreren">
+            </div>
+        </div>
+        </form>
+</div>
+</div>
+    <script>
+        (function () {
+            const toUpperFirst = (value) => value.charAt(0).toUpperCase() + value.slice(1);
+
+            document.querySelectorAll('[data-enforce-company-format]').forEach((input) => {
+                input.addEventListener('blur', () => {
+                    let value = input.value.trim();
+                    if (!value.includes('-')) {
+                        return;
+                    }
+                    const [prefixRaw, nameRaw] = value.split('-', 2);
+                    const prefix = prefixRaw.toLowerCase().slice(0, 3);
+                    const namePart = nameRaw ? toUpperFirst(nameRaw.trim()) : '';
+                    input.value = prefix ? `${prefix}-${namePart}` : value;
+                });
+            });
+
+            document.querySelectorAll('[data-postcode-format]').forEach((input) => {
+                input.addEventListener('blur', () => {
+                    input.value = input.value.trim().toUpperCase();
+                });
+            });
+        }());
+    </script>
+</body>
+</html>

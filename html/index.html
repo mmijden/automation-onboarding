@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <title>Onboarding Klant</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@600&display=swap">
+    <style>
+        body {
+            font-family: 'Open Sans', Arial, sans-serif;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+
+<h2>Nieuwe klant aanmaken</h2>
+
+<label for="customerType">Klanttype:</label>
+<select id="customerType" onchange="changeForm()">
+    <option value="">-- selecteer klanttype --</option>
+    <option value="nietManaged">Niet-managed klant</option>
+    <option value="managed">Managed klant</option>
+    <option value="secure">Secure connected klant</option>
+</select>
+
+
+
+
+
+
+
+
+
+
+
+
+<script>
+function changeForm() {
+    var type = document.getElementById("customerType").value;
+
+    document.getElementById("formNietManaged").style.display = "none";
+    document.getElementById("formManaged").style.display = "none";
+    document.getElementById("formSecure").style.display = "none";
+
+    if (type === "nietManaged") {
+        document.getElementById("formNietManaged").style.display = "block";
+    }
+    if (type === "managed") {
+        document.getElementById("formManaged").style.display = "block";
+    }
+    if (type === "secure") {
+        document.getElementById("formSecure").style.display = "block";
+    }
+}
+</script>
+
+</body>
+</html>

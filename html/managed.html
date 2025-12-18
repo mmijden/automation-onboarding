@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <title>Onboarding Managed</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@600&display=swap">
+    <style>
+        html, body {
+            min-height: 100%;
+        }
+        body {
+            font-family: 'Open Sans', Arial, sans-serif;
+            font-weight: 500;
+            background-image: url('Qmonkeys_achtergrond.jpg');
+            background-size: cover;
+            background-repeat: no-repeat;
+            background-position: center;
+            background-attachment: fixed;
+            margin: 0;
+            min-height: 100vh;
+            color:#332D78;
+        }
+        * {
+            box-sizing: border-box;
+        }
+        .responsive-form {
+            max-width: 600px;
+            width: 100%;
+            border-radius: 4px;
+            border: 2px solid #332D78;
+            padding: 20px;
+            margin: 20px auto;
+            background-color: white;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+          
+            
+        }
+        .form-row {
+            display: flex;
+            flex-direction: column;
+        }
+        .form-row label {
+            margin-bottom: 6px;
+            font-weight: 600;
+        }
+        .form-row input[type=text],
+        .form-row input[type=email],
+        .form-row select {
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            padding: 10px;
+        }
+        textarea {
+            min-width: 45%;
+            height: 150px;
+            margin-bottom: 10px;
+            border: 1px solid white;
+            border-radius: 4px;
+            padding: 10px;
+        }
+        .checkbox-group {
+            min-width: 100%;
+            margin-bottom: 10px;
+        }
+        .checkbox-group label {
+            min-width: auto;
+            display: inline-block;
+            margin-right: 12px;
+        }
+        .actions {
+            width: 100%;
+            display: flex;
+            gap: 8px;
+            justify-content: flex-end;
+            flex-wrap: wrap;
+        }
+        .actions a.button-link,
+        .actions input[type=submit],
+        .actions button[type=reset] {
+            display: inline-block;
+            background-color: #e67625;
+            color: white;
+            padding: 14px;
+            margin: 8px 0;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        .actions a.button-link {
+            text-decoration: none;
+            text-align: center;
+        }
+        .actions .back-home {
+            margin-right: auto;
+        }
+        @media screen and (max-width: 600px) {
+            .actions {
+                flex-direction: column;
+                align-items: stretch;
+            }
+        }
+        @media screen and (max-width: 600px) {
+            form {
+                gap: 10px;
+            }
+            .checkbox-group label {
+                display: block;
+                margin-right: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="responsive-form">
+        <h3>Onboarding Managed Klant</h3>
+        <form action="/submit_managed" method="post">
+            <div class="form-row">
+                <label>Bedrijfsnaam:</label>
+                <input type="text" name="Bedrijfsnaam" required minlength="3"
+                       pattern="^[a-z0-9]{3}-[A-Z][A-Za-z0-9 -]*$"
+                       title="Gebruik formaat 012-Bedrijfsnaam: drie kleine letters/cijfers, streepje en daarna een hoofdletter."
+                       data-enforce-company-format>
+            </div>
+
+            <div class="form-row">
+                <label>Land:</label>
+                <select name="land" required>
+                    <option value="NL">NL</option>
+                    <option value="EN">ENG</option>
+                    <option value="BE">BE</option>
+                </select>
+            </div>
+
+            <div class="form-row">
+                <label>Straat en huisnummer:</label>
+                <input type="text" name="Straat_huisnummer" required minlength="3" placeholder="Kerkhofstraat 21">
+            </div>
+
+            <div class="form-row">
+                <label>Plaatsnaam:</label>
+                <input type="text" name="Plaatsnaam" required minlength="3" placeholder="Valkenswaard">
+            </div>
+
+            <div class="form-row">
+                <label>Provincie:</label>
+                <input type="text" name="Provincie" required minlength="3" placeholder="Noord-Brabant">
+            </div>
+
+            <div class="form-row">
+                <label>Postcode:</label>
+                <input type="text" name="Postcode" required minlength="3" placeholder="1234 AA"
+                       pattern="^[0-9]{4} [A-Z]{2}$"
+                       title="Gebruik formaat 1234 AB."
+                       data-postcode-format>
+            </div>
+
+            <div class="checkbox-group">
+                <div>Extra Onboarden in:</div>
+                <label><input type="checkbox" name="onboarden_extra[]" value="FortiManager"> FortiManager</label>
+                <label><input type="checkbox" name="onboarden_extra[]" value="ArubaCentral">Greenlake</label>
+            </div>
+
+            <div class="form-row">
+                <label>[verplicht bij aanvinken Greenlake] Licentiecode central:</label>
+                <input type="text" name="licentie" minlength="3">
+            </div>
+
+                   <div class="form-row">
+                <label>Licentiecode central 2:</label>
+                <input type="text" name="licentiecode2" required minlength="3">
+            </div>
+
+              <div class="form-row">
+                <label>Licentiecode central 3:</label>
+                <input type="text" name="licentiecode 3" required minlength="3">
+            </div>
+
+              <div class="form-row">
+                <label>Licentiecode central 4:</label>
+                <input type="text" name="licentiecode4" required minlength="3">
+            </div>
+
+              <div class="form-row">
+                <label>Licentiecode central 5:</label>
+                <input type="text" name="licentiecode5" required minlength="3">
+            </div>
+
+              <div class="form-row">
+                <label>Licentiecode central 6:</label>
+                <input type="text" name="licentiecode6" required minlength="3">
+            </div>
+
+            <div class="form-row">
+                <label>Domein ticketsysteem:</label>
+                <input type="text" name="domein_ticketsysteem" minlength="3"
+                       pattern="^[A-Za-z0-9.-]+\.(com|eu|nl)$"
+                       title="Voer een domein in dat eindigt op .com, .eu of .nl."
+                       data-domain-format>
+            </div>
+
+            <div class="form-row">
+                <label>Contractvernieuwingsdatum:</label>
+                <input type="text" name="contractvernieuwingsdatum" placeholder="dd-mm-jjjj" minlength="3">
+            </div>
+
+            <div class="form-row">
+                <label>Naam contactpersoon:</label>
+                <input type="text" name="naam_contactpersoon" minlength="3"
+                       pattern="^[A-Z][A-Za-z' -]*$"
+                       title="Begin met een hoofdletter, daarna letters, spaties of koppeltekens."
+                       data-capitalize-first>
+            </div>
+
+            <div class="form-row">
+                <label>E-mail contactpersoon:</label>
+                <input type="email" name="email_contactpersoon" minlength="3">
+            </div>
+
+            <div class="form-row">
+                <label>[verplicht bij aanvinken Greenlake] GreenLake gebruiker (e-mail):</label>
+                <input type="email" name="Greenlake_gebruiker" minlength="3">
+            </div>
+
+            <div class="form-row">
+                <label>Telefoonnummer contactpersoon:</label>
+                <input type="text" name="telefoon_contactpersoon" minlength="3"
+                       pattern="^0[0-9]{9}$"
+                       title="Voer een Nederlands nummer in: 10 cijfers beginnend met 0."
+                       inputmode="numeric">
+            </div>
+
+            <div class="form-row">
+                <label>SLA:</label>
+                <select name="SLA">
+                    <option value="Incidenten SLA 8*5">Incidenten SLA 8*5</option>
+                    <option value="Incidenten 24*7">Incidenten 24*7</option>
+                    <option value="Wijzigingen">Wijzigingen</option>
+                    <option value="Standaard SLA-beleid">Standaard SLA-beleid</option>
+                </select>
+            </div>
+
+            <div class="form-row">
+                <label>Managed SLA vorm</label>
+                <select name="Managed_SLA_Vorm">
+                    <option value="8*5">8*5</option>
+                    <option value="24*7">24*7</option>
+                </select>
+            </div>
+
+            <div class="actions">
+                <a class="button-link back-home" href="home.html">Terug naar beginscherm</a>
+                <button type="reset">Reset</button>
+                <input type="submit" value="Registreren">
+            </div>
+        </form>
+    </div>
+    <script>
+        (function () {
+            const toUpperFirst = (value) => value.charAt(0).toUpperCase() + value.slice(1);
+
+            document.querySelectorAll('[data-capitalize-first]').forEach((input) => {
+                input.addEventListener('blur', () => {
+                    const trimmed = input.value.trim();
+                    if (!trimmed) {
+                        return;
+                    }
+                    input.value = toUpperFirst(trimmed);
+                });
+            });
+
+            document.querySelectorAll('[data-enforce-company-format]').forEach((input) => {
+                input.addEventListener('blur', () => {
+                    let value = input.value.trim();
+                    if (!value.includes('-')) {
+                        return;
+                    }
+                    const [prefixRaw, nameRaw] = value.split('-', 2);
+                    const prefix = prefixRaw.toLowerCase().slice(0, 3);
+                    const namePart = nameRaw ? toUpperFirst(nameRaw.trim()) : '';
+                    input.value = prefix ? `${prefix}-${namePart}` : value;
+                });
+            });
+
+            document.querySelectorAll('[data-postcode-format]').forEach((input) => {
+                input.addEventListener('blur', () => {
+                    input.value = input.value.trim().toUpperCase();
+                });
+            });
+
+            document.querySelectorAll('[data-domain-format]').forEach((input) => {
+                input.addEventListener('blur', () => {
+                    input.value = input.value.trim().toLowerCase();
+                });
+            });
+        }());
+    </script>
+</body>
+</html>

@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Onboardingsapp</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@600&display=swap">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">   
+    <style>
+        body {
+            font-family: 'Open Sans', Arial, sans-serif;
+            font-weight: 600;
+            /*background-color: #e67625;*/
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-image: url("Qmonkeys_achtergrond.jpg");
+            background-size: cover;
+            background-repeat: no-repeat;
+            background-position: center;
+            background-attachment: fixed;
+            margin: 0;
+            min-height: 100vh;
+            color:#332D78;
+            }
+
+        
+        .btn-group {
+            display: flex;
+            flex-wrap: wrap;
+        }
+
+        .button {
+            background-color: white;
+            color: white;
+            padding: 15px 32px;
+            text-align: center;
+            text-decoration: none;
+            font-size: 16px;
+            cursor: pointer;
+            border-radius: 50%;
+             display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: white;
+            border: 2px solid #e67625;      
+            color: #e67625;                 
+            padding: 10px 22px;
+            border-radius: 30px;            
+            font-family: Arial, sans-serif;
+            font-size: 20px;
+            cursor: pointer;
+
+    transition: 0.25s ease;
+}
+
+.button-logo {
+    height: 26px;
+    width: 25px;
+    object-fit: contain;
+}
+        
+
+        .btn-group .button:hover {
+            background-color: dodgerblue;
+        }
+
+
+        
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            justify-content: center;
+        }
+        .form-row {
+            display: flex;
+            flex-direction: column;
+        }
+        .form-row label {
+            margin-bottom: 6px;
+            font-weight: 600;
+        }
+
+        .panel {
+            width: 420px;
+            max-width: 90%;
+            padding: 32px;
+            height: auto;
+            background: rgba(255, 255, 255, 255);
+            border-radius: 10px;
+
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+
+            box-shadow:
+                0 20px 40px rgba(0,0,0,0.25),
+                0 0 0 1px rgba(255,255,255,0.4);
+
+            
+        }
+
+    </style>
+</head>
+<body >
+    <div class="panel">
+    <h1>Welkom bij de onboardingstool van QMonkeys</h1>
+    <p>Kies een formulier om te starten:</p>
+    <div class="btn-group" style="gap:12px; align-items:flex-start;">
+        <a href="/nietmanaged.html"><button type="button" class="button"><img src="logo-Qmonkeys.png" alt="Qmonkeys logo" class="button-logo">Aanmaken niet-managed klant</button></a>
+        <a href="/managed.html"><button type="button" class="button"><img src="logo-Qmonkeys.png" alt="Qmonkeys logo" class="button-logo">Aanmaken managed klant</button></a>
+        <a href="/secureconnected.html"><button type="button" class="button"><img src="logo-Qmonkeys.png" alt="Qmonkeys logo" class="button-logo">Aanmaken secure connected member</button></a>
+        <a href="/bulk.html"><button type="button" class="button"><img src="logo-Qmonkeys.png" alt="Qmonkeys logo" class="button-logo">Bulk upload</button></a>
+    </div>
+    </div>
+</body>
+</html>
